@@ -1,0 +1,289 @@
+[
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Hoja de control del documento",
+  "text": "Campo | Detalle\nTítulo | Directrices éticas y Política de uso responsable de IA generativa\nCódigo y versión | POL-IAG-001 · Versión 1.0\nDueño del documento | Gerencia General\nElaborado por | Grupo 3, como propuesta académica, a partir del diagnóstico ético y el análisis normativo del uso de IAG en LOGISSA\nRevisión legal previa | Asesoría legal en protección de datos y en derecho laboral (antes de la aprobación)\nAprobado por | Gerencia General · Firma: ____________________ · Fecha: ___/___/______\nVigencia | Desde el día siguiente a su aprobación\nPróxima revisión | A los 6 meses de su aprobación y, como máximo, antes del 10/09/2027\nDocumentos relacionados | Procedimiento de cobranza de fases de cobranza · Manual técnico del ERP · Bitácora de cambios · Registro de incidentes · Política de privacidad para clientes · Documento de seguridad",
+  "id": "s1"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Parte I. Directrices éticas",
+  "text": "Estas directrices son reglas de conducta de LOGISSA S.A.C. para el uso de IA generativa. Cada una nace de un valor institucional, previene un riesgo concreto, se mide con un indicador verificable y tiene un responsable por cargo.\nN.° | Directriz y valor | Riesgo que previene | Base normativa | Indicador verificable | Responsable\nL1 | El sistema clasifica; las personas deciden; Valor: autonomía | Que un reporte generado con IA bloquee o reporte a un cliente sin decisión humana. | D.S. 016-2024-JUS, art. 87; D.S. 115-2025-PCM, art. 7, lit. h. | 100 % de bloqueos y reportes con aprobación firmada de Gerencia General. | Gerencia General.\nL2 | Nada se reporta a una central de riesgo sin verificar la deuda; Valor: no maleficencia (valor prioritario de LOGISSA) | Un reporte erróneo a Equifax/Infocorp, difícil de revertir. | Ley 27489, arts. 9, lit. c, 18.1 y 22. | 100 % de reportes con expediente de 4 evidencias (Nubefact, estado de cuenta bancario, visita del vendedor y carta preventiva); 0 rectificaciones por error de LOGISSA en el semestre. | Jefatura de Cobranzas (prepara) y Gerencia General (aprueba).\nL3 | La IA trabaja con el código, no con los datos; Valor: privacidad | Datos reales de clientes en Claude, ChatGPT u otras IA públicas. | Ley 29733, arts. 13.5, 14 y 15; D.S. 115-2025-PCM, art. 31.2. | 0 incidentes de datos reales en IA públicas; 100 % de usuarios del ERP y TI con la política firmada. | TI y responsable interno de datos personales.\nL4 | Nuestras reglas de cobro respetan los acuerdos de pago conocidos de cada cliente; Valor: equidad | La variable proxy días de la factura vencida más antigua, que ubica a las clínicas que pagan mensualmente o los viernes en fases que no les corresponden. | Ley 27489, art. 9, lit. c y D.S. 115-2025-PCM, art. 7. | 100 % de clientes con calendario de pago especial registrados en el ERP; revisión semestral de las fases con los supervisores de ventas. | Jefatura de Cobranzas con los supervisores de ventas.\nL5 | Lo que construimos con IA queda escrito, tiene dueño y otra persona lo puede sostener; Valor: rendición de cuentas | Código generado con IA sin documentar y conocimiento concentrado en el Gerente y TI. | D.S. 115-2025-PCM, arts. 7 y 31.2. | Manual técnico publicado; 100 % de cambios a producción registrados en la bitácora; al menos una segunda persona capaz de explicar el cálculo de las fases. | TI, con Gerencia General.\nL6 | El cliente sabe qué hacemos con sus datos y qué pasa si no paga a tiempo; Valor: transparencia (hacia el cliente, sobre datos y consecuencias; las 5 fases son una herramienta interna) | Boticas de personas naturales con RUC 10 que no saben quién trata sus datos ni que pueden ser reportadas. | Ley 29733, art. 18; D.S. 016-2024-JUS, art. 7. | Política de privacidad publicada; nota informativa en el 100 % de facturas o recordatorios automáticos. | Gerencia General, con asesoría legal.",
+  "id": "s2"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Capítulo I. Disposiciones generales",
+  "text": "Artículo 1. Objeto.\nEstablecer las reglas para usar IA generativa (IAG) en LOGISSA S.A.C. de modo que aporte eficiencia sin poner en riesgo los datos de los clientes, la exactitud de la cartera ni las decisiones que afectan al cliente. Desarrolla los principios del D.S. 115-2025-PCM (art. 7) y cumple su art. 31.2–31.3 (políticas y concientización interna).\nArtículo 2. Alcance.\nAlcanza a todos los colaboradores, practicantes y proveedores de TI de LOGISSA que usen IAG en su trabajo, y en especial: (a) el desarrollo y mantenimiento del ERP de cobranzas (erp-logisalud.vercel.app) y del ERP de pedidos; (b) el reporte de fases de cobranza y las decisiones que sustenta (bloqueo de crédito y reporte a Equifax/Infocorp); (c) las herramientas de IAG autorizadas: Claude, ChatGPT y cualquier otra que apruebe Gerencia General.\nArtículo 3. Definiciones.\nDato real: cualquier dato de un cliente, colaborador o proveedor tal como está en el ERP, Nubefact o el banco. Dato ficticio: dato inventado para probar código. IA pública: herramienta de IAG de un tercero, accesible por internet, que no ha firmado con LOGISSA un acuerdo de tratamiento de datos. Entorno de prueba: copia del ERP sin datos reales.\nArtículo 4. Roles y responsabilidades.\n• Gerencia General: dueña de la política; aprueba los usos del art. 6, los bloqueos de crédito y los reportes a Equifax; designa al responsable interno de datos personales; responde ante terceros, aunque el código o el texto los haya generado una IA.\n• TI: custodio técnico del ERP; ejecuta los pases a producción, los bloqueos y los levantamientos; lleva la bitácora de cambios; gestiona accesos, el DPA de Vercel y la región del servidor.\n• Jefatura de Cobranzas: dueña del procedimiento de fases de cobranza; prepara el expediente de validación antes de cada bloqueo o reporte; mantiene los calendarios de pago especiales.\n• Contabilidad: concilia ventas (Nubefact/SUNAT) y cobros (voucher bancario) con el ERP; custodia el tratamiento del saldo inicial de octubre de 2025.\n• Supervisores de ventas y vendedores: confirman la situación de su cliente (visita) antes de un bloqueo o reporte.\n• Responsable interno de datos personales (designado por Gerencia General): vela por la Ley 29733 y su reglamento. Es una buena práctica, no una obligación para LOGISSA. Mientras no se designe (dentro de los 90 días siguientes a la aprobación), sus funciones las asume Gerencia General.\n• Todo usuario de IAG: cumple esta política, registra sus usos con aprobación y reporta incidentes.\nSeparación de funciones: quien programa un cambio con IA no lo aprueba solo; lo valida el área usuaria y lo ejecuta TI. Quien aprueba un bloqueo o reporte (Gerencia) no es quien lo ejecuta (TI).",
+  "id": "s3"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Capítulo II. Usos de la IA generativa",
+  "text": "Artículo 5. Usos permitidos (VERDE): no requieren aprobación previa.\na) Generar, revisar o explicar código del ERP usando solo el esquema de la base de datos y datos ficticios.\nb) Redactar borradores de textos internos, manuales, procedimientos y capacitaciones sin datos personales.\nc) Resumir normas o documentos públicos, verificando después el texto oficial.\nd) Planificar funcionalidades y redactar prompts.\nArtículo 6. Usos con aprobación (AMARILLO): requieren aprobación escrita y registro.\na) Pasar a producción un cambio de código o de reporte generado con IA: lo valida el área usuaria, lo revisa TI y se registra en la bitácora.\nb) Cambiar la lógica de cálculo de las 5 fases, los plazos o los calendarios de pago: aprueba Gerencia General con la Jefatura de Cobranzas.\nc) Crear o modificar mensajes automáticos a clientes (ERP de pedidos): aprueba Gerencia General; el texto incluye la nota informativa del art. 9.\nd) Usar una nueva herramienta de IAG o un nuevo proveedor de nube: aprueba Gerencia General, previa revisión por TI de términos de uso, DPA y país de alojamiento (Ley 29733, art. 15).\ne) Usar datos agregados o anonimizados (sin nombre, RUC ni contacto) en una IA: aprueba el responsable interno de datos personales.\nArtículo 7. Usos prohibidos (ROJO).\na) Pegar, subir o dictar datos reales de clientes, colaboradores o proveedores (nombre, RUC, DNI, teléfono, facturas, saldos, vouchers) en Claude, ChatGPT u otra IA pública.\nb) Que una IA decida o ejecute por sí sola un bloqueo de crédito, un reporte a Equifax/Infocorp o un mensaje de cobranza a un cliente (D.S. 016-2024-JUS, art. 87).\nc) Usar IA para evaluar de forma automática la solvencia de personas naturales: convertiría el uso en riesgo alto.\nd) Pasar código generado con IA a producción sin validación del área y sin registro en la bitácora.\ne) Compartir credenciales del ERP o dar acceso a quien no lo necesita para su función.",
+  "id": "s4"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Capítulo III. Datos, transparencia e incidentes",
+  "text": "Artículo 8. Datos personales y seguridad.\na) Regla del semáforo: rojo para datos reales y verde para código con datos ficticios.\nb) La cobranza y el reporte a centrales de riesgo se basan en la ejecución del contrato y en datos de solvencia conforme a ley, sin requerir consentimiento (Ley 29733, art. 14, num. 3 y 5; Ley 27489, art. 7.1). Esa base no cubre el uso de datos en IA públicas.\nc) Los datos del ERP se alojan en Vercel, fuera del Perú. TI archiva el DPA vigente y registra la región real de funciones y de la base de datos (Ley 29733, art. 15; D.S. 016-2024-JUS, art. 20).\nd) LOGISSA inscribe el banco de datos de clientes personas naturales y aprueba un documento de seguridad con la gestión de accesos y privilegios (D.S. 016-2024-JUS, arts. 42 y 47; Ley 29733, art. 9).\ne) Autoría y propiedad del software: LOGISSA deja constancia escrita de que el software de sus ERP es de su propiedad; la bitácora de cambios registra qué diseñó, decidió y corrigió el equipo humano en cada parte generada con IA, y TI revisa los términos de uso de cada herramienta de IAG autorizada sobre la titularidad del resultado.\nArtículo 9. Transparencia.\na) Interna: el procedimiento de fases de cobranza y el manual técnico del ERP están escritos y disponibles para los usuarios (L5).\nb) Hacia el cliente: LOGISSA publica una política de privacidad e incluye en facturas y recordatorios una nota que informa la finalidad, los destinatarios (Nubefact, Equifax, proveedor de nube) y el modo de ejercer los derechos ARCO (Ley 29733, art. 18; D.S. 016-2024-JUS, art. 7). En los contratos de los clientes principales se incorpora una cláusula equivalente.\nc) Antes de un bloqueo o reporte, el cliente recibe recordatorio, visita del vendedor y carta preventiva de Equifax.\nArtículo 10. Decisiones que afectan al cliente.\nTodo bloqueo y reporte a Equifax/Infocorp requiere un expediente con 4 evidencias: (1) comprobante de Nubefact; (2) estado de cuenta bancario sin el pago; (3) resultado de la visita del vendedor; (4) carta preventiva enviada y plazo cumplido. Cobranzas prepara, Gerencia General aprueba por escrito y TI ejecuta. LOGISSA, como fuente, responde por la exactitud de lo reportado (Ley 27489, art. 9, lit. c, y art. 18.1) y, si el error causa un daño, debe indemnizarlo.\nArtículo 11. Incidentes.\na) Es incidente: datos reales en una IA pública; acceso indebido al ERP; un error de cálculo de fases; un bloqueo o reporte erróneo; un mensaje automático equivocado.\nb) Quien lo detecta lo reporta a TI y a Gerencia General el mismo día.\nc) TI lo registra (fecha, descripción, datos afectados, causa, medida) en el registro de incidentes; todo incidente se documenta (D.S. 016-2024-JUS, art. 35).\nd) El responsable interno de datos evalúa si corresponde notificar a la ANPD en un máximo de 48 horas (incidentes de gran volumen, con datos sensibles o con perjuicio evidente; D.S. 016-2024-JUS, art. 34.1).\ne) Si hubo un reporte erróneo, Gerencia General solicita la rectificación a Equifax de inmediato y se informa al cliente (Ley 27489, art. 13).",
+  "id": "s5"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Capítulo IV. Cumplimiento, vigencia y revisión",
+  "text": "Artículo 12. Consecuencias del incumplimiento.\nEl incumplimiento se gradúa según su gravedad y reincidencia: (a) leve (uso amarillo sin registro): llamada de atención y regularización del registro; (b) grave (uso rojo sin daño, cambio a producción sin validación): amonestación escrita y suspensión del acceso a la herramienta hasta una nueva capacitación; (c) muy grave (datos reales en IA pública con daño, o un bloqueo o reporte ejecutado sin aprobación): medida disciplinaria conforme a la legislación laboral vigente y, si LOGISSA cuenta con él, a su reglamento interno de trabajo; la asesoría laboral confirma la medida antes de aplicarla. Para proveedores, se aplica lo previsto en su contrato.\nArtículo 13. Capacitación y compromiso.\nTodo usuario del ERP y de TI recibe una inducción de 1 hora sobre esta política y firma un compromiso de cumplimiento antes de usar IAG en su trabajo; la capacitación se repite cada año (D.S. 115-2025-PCM, art. 31.3).\nArtículo 14. Vigencia.\nLa política rige desde el día siguiente a su aprobación por Gerencia General y se difunde a todo el personal por correo y en el ERP.\nArtículo 15. Revisión.\nLa Gerencia General la revisa cada 6 meses y, además, ante: (a) un incidente grave o muy grave; (b) una nueva herramienta de IAG o un cambio de proveedor de nube; (c) un cambio normativo. Fecha de control: antes del 10 de setiembre de 2027, plazo de adecuación de LOGISSA como pequeña empresa al D.S. 115-2025-PCM.\nArtículo 16. Aprobación.\nAprobada por la Gerencia General de LOGISSA S.A.C. mediante su firma en la Hoja de control y en el bloque final de este documento. Versión 1.0.",
+  "id": "s6"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Anexo A. Semáforo de usos de IA generativa",
+  "text": "Color | Qué significa | Ejemplos en LOGISSA\nVERDE | Permitido sin aprobación previa (art. 5) | Generar o revisar código con el esquema y datos ficticios · Borradores de manuales y capacitaciones sin datos personales · Resumir normas públicas y verificar el texto oficial · Planificar funcionalidades y redactar prompts\nAMARILLO | Requiere aprobación escrita y registro (art. 6) | Pasar a producción un cambio generado con IA (valida el área, revisa y ejecuta TI) · Cambiar la lógica de las 5 fases o los calendarios de pago (Gerencia General) · Mensajes automáticos a clientes (Gerencia General) · Nueva herramienta de IAG o proveedor de nube (Gerencia General, previa revisión de TI) · Datos anonimizados en una IA (responsable de datos)\nROJO | Prohibido (art. 7) | Pegar datos reales de clientes, colaboradores o proveedores en Claude, ChatGPT u otra IA pública · Que una IA bloquee, reporte o envíe un mensaje de cobranza por sí sola · Evaluar de forma automática con IA la solvencia de personas naturales · Pasar código a producción sin validación ni bitácora · Compartir credenciales del ERP",
+  "id": "s7"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Anexo B. Matriz de niveles de riesgo y controles",
+  "text": "Criterio: se responden tres preguntas sobre el riesgo inherente del uso (como si los controles no existieran): (1) ¿hay dinero o derechos de una persona en juego?; (2) ¿es difícil de revertir?; (3) ¿alguien actúa sin verificar? A mayor riesgo, menor delegación a la IA (escala de 1 = decide la persona a 7 = decide la IA).\nNivel | Ejemplos | Delegación | Punto de intervención | Responsable | Auditoría | Escalamiento\n1 · Bajo; 0 síes | Código con datos ficticios; borradores; resumen de normas | Hasta 5 | El usuario revisa el resultado y verifica normas en el texto oficial | Usuario | Revisión trimestral del registro de uso (TI) | Dato real detectado → incidente (art. 11)\n2 · Medio; 1 sí | Pase a producción de un reporte o pantalla generados con IA | 4 (Acordar) | Prueba con muestra de 10 clientes recalculada a mano y validación del área | Área usuaria y TI | 100 % de cambios en bitácora; revisión mensual de Gerencia | Muestra no cuadra → no pasa a producción\n3 · Alto; 2 síes | Bloqueo de crédito; cambio de fases o calendarios; mensajes de cobranza | 1 (Decide la persona) | Confirmación del vendedor y verificación del calendario de pago | Cobranzas prepara, Gerencia aprueba, TI ejecuta | Revisión mensual de todos los bloqueos | Reclamo → Gerencia en 48 h hábiles; error → levantar el bloqueo\n4 · Crítico; 3 síes | Reporte a Equifax/Infocorp, sobre todo de personas naturales con RUC 10 | 1 (Decide la persona) | Expediente de 4 evidencias (Anexo C) y segunda revisión de Contabilidad | Gerencia General aprueba y responde como fuente | 100 % mensual; revisión semestral por un tercero | Error → incidente, rectificación ante Equifax y aviso al cliente\nProhibido | Ver semáforo rojo (Anexo A) | — | No se realiza | — | Incidente (art. 11) y consecuencias (art. 12)",
+  "id": "s8"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Anexo C. Expediente de validación antes de un bloqueo o reporte",
+  "text": "Campo | Registro\nCliente / RUC | ____________________________________\nFase y días de vencimiento | Fase ___ · ___ días\n¿Tiene calendario de pago especial registrado? | ☐ Sí ☐ No\nAcción propuesta | ☐ Bloqueo de crédito ☐ Reporte a Equifax/Infocorp\nN.° | Evidencia obligatoria | Adjunta | Verificó\n1 | Comprobante emitido en Nubefact (aceptado por SUNAT) | ☐ | ________\n2 | Estado de cuenta bancario sin el pago | ☐ | ________\n3 | Resultado de la visita del vendedor | ☐ | ________\n4 | Carta preventiva enviada y plazo cumplido (solo para reporte) | ☐ | ________\n5 | Revisión de la conciliación por Contabilidad (solo para reporte) | ☐ | ________\nRol | Nombre | Firma | Fecha\nPrepara: Jefatura de Cobranzas\nAprueba: Gerencia General\nEjecuta: TI",
+  "id": "s9"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Anexo D. Compromiso de cumplimiento del colaborador",
+  "text": "Yo, ______________________________________, con DNI N.° ______________, cargo ______________________, declaro haber recibido la inducción sobre la Política de uso responsable de IA generativa de LOGISSA S.A.C. (POL-IAG-001) y me comprometo a:\nNo ingresar datos reales de clientes, colaboradores o proveedores en herramientas de IA públicas.\nUsar la IA generativa solo en los usos permitidos y pedir aprobación para los usos que la requieren.\nRevisar todo resultado de la IA antes de usarlo y registrar los usos que requieren aprobación.\nNo permitir que una IA decida por sí sola sobre un cliente.\nReportar el mismo día cualquier incidente a TI y a la Gerencia General.\nConozco que el incumplimiento puede dar lugar a las consecuencias del artículo 12.\nFirma: ______________________ Fecha: ___/___/______",
+  "id": "s10"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "E.1 Registro de uso de IA generativa (usos amarillos)",
+  "text": "Fecha | Usuario | Herramienta | Qué se pidió | Qué produjo | Qué se verificó | Qué se corrigió | Aprobó",
+  "id": "s11"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "E.2 Bitácora de cambios del ERP",
+  "text": "Fecha | Versión | Qué se cambió | IA usada | Pidió | Validó | Ejecutó (TI) | Resultado de la muestra",
+  "id": "s12"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "E.3 Registro de incidentes",
+  "text": "Fecha | Hecho | Datos afectados | Causa | Medida | ¿Se notificó a la ANPD? | Cierre\n☐ Sí ☐ No\n☐ Sí ☐ No",
+  "id": "s13"
+ },
+ {
+  "doc": "Directrices y Política de uso responsable de IA generativa",
+  "code": "POL-IAG-001",
+  "title": "Base normativa",
+  "text": "Normas verificadas en sus textos oficiales (Diario Oficial El Peruano y gob.pe) el 28/11/2026 y el 05/12/2026:\nLey N.° 29733, Ley de Protección de Datos Personales: arts. 8, 9, 13.5, 14 (num. 3 y 5), 15, 18 y 39.\nD.S. N.° 016-2024-JUS, Reglamento de la Ley N.° 29733: arts. 7, 20, 34, 35, 37, 42, 47 y 87.\nLey N.° 31814 y D.S. N.° 115-2025-PCM, Reglamento de la Ley de IA: arts. 3, 7, 22, 24.1 (lit. g), 27 y 31.2–31.3; Primera Disposición Complementaria Final.\nLey N.° 27489 (modificada por la Ley N.° 27863), centrales privadas de información de riesgos: arts. 7.1, 9 (lit. c), 13, 18.1 y 22.\nCódigo Civil (D. Leg. N.° 295): art. 1969.\nMarcos de referencia: NIST AI RMF 1.0 y perfil de IA generativa (NIST AI 600-1); ISO/IEC 42001:2023; Principios de IA de la OCDE (2024); Recomendación de la UNESCO sobre la ética de la IA (2021).\nEste documento es una propuesta de gestión elaborada con fines académicos. No constituye asesoría legal; antes de su aprobación debe ser revisado por un abogado especialista en protección de datos y en derecho laboral.\n_______________________________; Elaborado por; Grupo 3 · Maestría en IA para la Administración (UNMSM) | _______________________________; Aprobado por; Gerencia General · LOGISSA S.A.C.",
+  "id": "s14"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "1. Objetivo y alcance",
+  "text": "Este manual define quién hace qué en el uso de IA generativa y en el tratamiento de datos de clientes en LOGISSA S.A.C. Convierte los roles del artículo 4 de la Política POL-IAG-001 en funciones concretas, con su autoridad, la evidencia que debe dejar cada rol, sus indicadores y su suplente. Su propósito es que los controles no dependan de la memoria de una persona.\nAlcanza al ERP de cobranzas, al ERP de pedidos, al reporte de fases de cobranza, a las decisiones de bloqueo de crédito y reporte a centrales de riesgo, y a todo uso de herramientas de IA generativa (Claude, ChatGPT u otras autorizadas).",
+  "id": "s15"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "2. Estructura de gobierno",
+  "text": "Nivel | Instancia | Rol en el gobierno de la IA | Frecuencia\nEstratégico | Directorio | Aprueba la política, supervisa los riesgos y recibe el informe de indicadores | Trimestral\nDirectivo | Gerencia General | Dueña de la política; aprueba usos amarillos, bloqueos y reportes; responde ante terceros | Permanente\nCoordinación | Comité de IA y Datos (Gerencia General, TI, Jefatura de Cobranzas) | Revisa indicadores, incidentes y nuevos usos; propone mejoras | Mensual · 30 min\nOperativo | TI · Cobranzas · Contabilidad · Ventas | Ejecutan, validan y dejan evidencia | Diaria\nTransversal | Responsable interno de datos personales · Todo usuario de IAG | Vela por la Ley 29733 · Cumple la política y reporta incidentes | Permanente\nSeparación de funciones: quien programa un cambio con IA no lo aprueba solo (lo valida el área y lo ejecuta TI); quien aprueba un bloqueo o reporte (Gerencia General) no es quien lo ejecuta (TI).",
+  "id": "s16"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "3.1 Directorio",
+  "text": "Campo | Detalle\nPropósito | Garantizar que el uso de IA de la empresa crea valor sin exponerla a riesgos legales, reputacionales o de continuidad.\nFunciones | • Aprobar la Política POL-IAG-001 y sus modificaciones sustanciales.; • Aprobar el plan de implementación y el presupuesto asociado.; • Revisar cada trimestre el informe de indicadores y los incidentes graves.; • Autorizar nuevos usos de IA que puedan afectar a personas (nivel crítico).\nDecide o aprueba | Aprobación de política, presupuesto y usos críticos.\nEvidencia que deja | Actas de sesión con acuerdos.\nIndicador | Informe trimestral recibido y evaluado.\nSuplente | —",
+  "id": "s17"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "3.2 Gerencia General",
+  "text": "Campo | Detalle\nPropósito | Dirigir el uso responsable de la IA y responder ante terceros por sus resultados.\nFunciones | • Ser dueña de la política y de este manual; presidir el Comité de IA y Datos.; • Aprobar por escrito los usos amarillos (art. 6), cada bloqueo de crédito y cada reporte a Equifax/Infocorp.; • Designar al responsable interno de datos personales (mientras tanto asume sus funciones).; • Presentar el informe trimestral al Directorio.; • Solicitar la rectificación ante Equifax si hubo un reporte erróneo.\nDecide o aprueba | Usos amarillos, bloqueos, reportes, nuevas herramientas de IA.\nEvidencia que deja | Aprobaciones firmadas en cada expediente; actas del Comité.\nIndicador | 100 % de bloqueos y reportes con aprobación; informe trimestral emitido.\nSuplente | Jefatura de Contabilidad, por delegación escrita",
+  "id": "s18"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "3.3 Comité de IA y Datos",
+  "text": "Campo | Detalle\nPropósito | Coordinar el gobierno de la IA y detectar a tiempo riesgos y mejoras.\nFunciones | • Revisar cada mes el tablero de indicadores de la política.; • Analizar los incidentes y sus medidas correctivas.; • Evaluar las solicitudes de nuevos usos o herramientas de IA.; • Priorizar las mejoras del ERP (expediente integrado, alertas, manual).; • Preparar el informe trimestral al Directorio.\nDecide o aprueba | Recomienda; no reemplaza la aprobación de Gerencia General.\nEvidencia que deja | Acta mensual breve (acuerdos y responsables).\nIndicador | 12 sesiones al año; incidentes cerrados en plazo.\nSuplente | —",
+  "id": "s19"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "3.4 TI · custodio técnico del ERP",
+  "text": "Campo | Detalle\nPropósito | Mantener el ERP seguro, documentado y sostenible por más de una persona.\nFunciones | • Ejecutar los pases a producción solo con validación del área usuaria y registro en la bitácora.; • Ejecutar bloqueos y levantamientos solo con la aprobación de Gerencia General.; • Mantener el manual técnico y la bitácora de cambios; formar a un segundo custodio.; • Gestionar accesos, verificación en dos pasos y dos administradores en Vercel.; • Archivar el DPA de Vercel y registrar la región real del servidor y de la base de datos.; • Registrar y atender incidentes técnicos.\nDecide o aprueba | Rechazar un pase a producción sin validación o sin muestra que cuadre.\nEvidencia que deja | Bitácora de cambios; registro de incidentes; manual técnico.\nIndicador | 100 % de cambios registrados; al menos una segunda persona capaz de explicar el cálculo de fases.\nSuplente | Analista de Cobranzas capacitado como segundo custodio",
+  "id": "s20"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "3.5 Jefatura de Cobranzas",
+  "text": "Campo | Detalle\nPropósito | Asegurar que cada decisión sobre un cliente sea correcta, justa y demostrable.\nFunciones | • Ser dueña del procedimiento de las 5 fases.; • Preparar el expediente de 4 evidencias antes de cada bloqueo o reporte (Anexo C de la política).; • Mantener actualizados los calendarios de pago especiales en el ERP.; • Revisar cada semestre las fases con los supervisores de ventas.; • Atender los reclamos de clientes sobre bloqueos o reportes en 48 horas hábiles.\nDecide o aprueba | Proponer bloqueos y reportes; no los aprueba ni ejecuta.\nEvidencia que deja | Expedientes por cliente y mes.\nIndicador | 100 % de expedientes completos; 0 rectificaciones por error de LOGISSA.\nSuplente | Supervisor de ventas designado",
+  "id": "s21"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "3.6 Contabilidad",
+  "text": "Campo | Detalle\nPropósito | Garantizar que los saldos del ERP coinciden con la realidad contable y bancaria.\nFunciones | • Conciliar ventas (Nubefact/SUNAT) y cobros (voucher bancario) con el ERP.; • Hacer la segunda revisión de la conciliación antes de cada reporte a Equifax.; • Custodiar la revisión del saldo inicial de octubre de 2025.\nDecide o aprueba | Observar un saldo no conciliado y detener el expediente.\nEvidencia que deja | Conciliación firmada en el expediente de reporte.\nIndicador | 100 % de reportes con conciliación revisada.\nSuplente |",
+  "id": "s22"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "3.7 Supervisores de ventas y vendedores",
+  "text": "Campo | Detalle\nPropósito | Aportar el conocimiento de campo sobre cada cliente.\nFunciones | • Confirmar la situación del cliente (visita) antes de un bloqueo o reporte.; • Informar a Cobranzas los acuerdos o calendarios de pago de sus clientes.; • Reportar errores de saldo o de fase que detecten en los reportes.\nDecide o aprueba | Ninguna sobre bloqueos; aporta información.\nEvidencia que deja | Resultado de visita registrado en el expediente.\nIndicador | 100 % de expedientes con resultado de visita.\nSuplente | —",
+  "id": "s23"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "3.8 Responsable interno de datos personales",
+  "text": "Campo | Detalle\nPropósito | Velar por el cumplimiento de la Ley 29733 y su reglamento.\nFunciones | • Mantener la inscripción del banco de datos y el documento de seguridad (arts. 42 y 47 del reglamento).; • Publicar y actualizar la política de privacidad para clientes.; • Evaluar si un incidente debe notificarse a la ANPD en 48 horas (art. 34.1).; • Aprobar el uso de datos anonimizados en una IA (art. 6 e de la política).; • Atender las solicitudes de derechos ARCO de los clientes.\nDecide o aprueba | Aprobar usos de datos anonimizados; detener un tratamiento indebido.\nEvidencia que deja | Registro de incidentes; constancias de inscripción; solicitudes ARCO.\nIndicador | 0 incidentes de datos reales en IA públicas; solicitudes ARCO atendidas en plazo.\nSuplente | Gerencia General (provisional)",
+  "id": "s24"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "3.9 Todo usuario de IA generativa",
+  "text": "Campo | Detalle\nPropósito | Usar la IA para trabajar mejor, sin poner en riesgo a clientes ni a la empresa.\nFunciones | • Cumplir el semáforo de usos: verde libre, amarillo con aprobación, rojo prohibido.; • Nunca ingresar datos reales de clientes en una IA pública.; • Revisar todo resultado de la IA antes de usarlo y registrar los usos amarillos.; • Reportar el mismo día cualquier incidente a TI y a Gerencia General.; • Firmar el compromiso y asistir a la capacitación anual.\nDecide o aprueba | Usos verdes.\nEvidencia que deja | Registro de uso de IAG; compromiso firmado.\nIndicador | 100 % capacitados y con compromiso firmado.\nSuplente | —",
+  "id": "s25"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "4. Matriz RACI de procesos clave",
+  "text": "R = realiza · A = aprueba y responde · C = es consultado · I = es informado\nProceso | Directorio | Gerencia General | Comité | TI | Cobranzas | Contab. | Ventas | Resp. datos\nAprobar o modificar la política | A | R | C | I | C\nUso verde de IA (código con datos ficticios, borradores) | — | I | — | R | —\nPase a producción de un cambio generado con IA | — | A | I | R | C | —\nCambiar la lógica de fases o los calendarios de pago | I | A | C | R | I | C | —\nBloqueo de crédito | — | A | I | R (ejecuta) | R (prepara) | — | C | —\nReporte a Equifax/Infocorp | I | A | I | R (ejecuta) | R (prepara) | C (concilia) | C\nIncluir una nueva herramienta de IA o proveedor de nube | I | A | C | R | — | C\nGestionar un incidente | I (si es grave) | A | C | R | C | — | R\nInscripción del banco de datos y documento de seguridad | I | A | — | C | — | R\nCapacitación anual y compromisos | — | A | C | I | R\nInforme trimestral de indicadores | A | R | C | — | C",
+  "id": "s26"
+ },
+ {
+  "doc": "Manual de funciones del gobierno de IA y datos",
+  "code": "MOF-IAG-001",
+  "title": "5. Calendario de gobierno",
+  "text": "Frecuencia | Actividad | Responsable\nDiaria | Registro de usos amarillos, cambios e incidentes | Usuarios, TI\nMensual | Sesión del Comité de IA y Datos (30 min): tablero, incidentes, mejoras · Revisión de todos los bloqueos y reportes | Comité · Gerencia General\nTrimestral | Informe de indicadores al Directorio · Revisión aleatoria del registro de uso de IA | Gerencia General · TI\nSemestral | Revisión de la política y de las fases con ventas · Revisión de reportes por un tercero | Gerencia General · Cobranzas\nAnual | Capacitación y renovación de compromisos · Revisión de proveedores (Vercel, herramientas de IA) | Responsable de datos · TI\nHito | Adecuación al D.S. 115-2025-PCM antes del 10/09/2027 | Gerencia General\nLos suplentes son una propuesta y se confirman al aprobar el manual.\n_______________________________; Elaborado por; Grupo 3 · Maestría en IA para la Administración (UNMSM) | _______________________________; Aprobado por; Gerencia General · LOGISSA S.A.C.",
+  "id": "s27"
+ },
+ {
+  "doc": "Procedimiento de cobranza por fases y validación",
+  "code": "PRO-COB-001 (borrador)",
+  "title": "Fases por cliente: cuándo actuar",
+  "text": "Las fases vigentes son las 5 configuradas en el ERP (módulo Cobranza diaria > Fases de cobranza). Cada cliente se ubica según su factura vencida más antigua, a la fecha de corte que se elija:\nFase 0 · Preventivo: 1 semana antes del vencimiento.\nFase 1 · Gestión: de 1 a 15 días vencido.\nFase 2 · Alerta: de 16 a 30 días vencido.\nFase 3 · Pre bloqueo: de 31 a 60 días vencido. Desde aquí el cliente aparece como candidato en Infocorp — fase legal.\nFase 4 · Bloqueo y Pre legal: más de 60 días vencido.\nEl módulo muestra, por fase, el saldo vencido, el número de clientes y su porcentaje de la cartera; y por cliente: RUC, vendedor, máximos días vencido, saldo vencido, % de la fase, % acumulado, si está en el TOP 80 % (los clientes que concentran el 80 % de la deuda de la fase), saldo total por cobrar y número de documentos. Se puede filtrar por vendedor y exportar a Excel. El ERP también alerta los documentos \"por vencer en N días\" y los que \"vencen hoy\".\nEl bloqueo de crédito y el reporte a Equifax/Infocorp nunca son automáticos: requieren el expediente de validación y la autorización de la Gerencia General. Si un cliente tiene un calendario de pago especial (por ejemplo, clínicas que pagan una vez al mes o los viernes), se tiene en cuenta antes de bloquearlo.",
+  "id": "s28"
+ },
+ {
+  "doc": "Procedimiento de cobranza por fases y validación",
+  "code": "PRO-COB-001 (borrador)",
+  "title": "Validación antes de bloquear o reportar (expediente de 4 evidencias)",
+  "text": "Antes de un bloqueo de crédito o de un reporte a Equifax/Infocorp, la Jefatura de Cobranzas prepara el expediente con: (1) comprobante emitido en Nubefact y aceptado por SUNAT; (2) estado de cuenta bancario donde no figura el pago; (3) resultado de la visita del vendedor; (4) carta preventiva enviada y plazo cumplido (solo para reporte). Para un reporte, Contabilidad revisa además la conciliación. Gerencia General aprueba y firma; TI ejecuta. El expediente se archiva. Si un cliente reclama, Cobranzas responde en 48 horas hábiles y, si hubo error, se levanta el bloqueo o se solicita la rectificación ante Equifax y se avisa al cliente.\nBase: Ley 27489, art. 9 lit. c (información exacta y veraz) y art. 18.1; D.S. 016-2024-JUS, art. 87 (no decisiones solo automatizadas).",
+  "id": "s29"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Qué es el ERP y sus módulos",
+  "text": "El ERP de Cuentas por Cobrar de Logisalud (erp-logisalud.vercel.app) es un sistema propio construido con IA generativa, en uso desde octubre de 2025 y configurado por etapas según las necesidades de cada área. Se organiza en siete grupos: Acceso directo; Cobranza diaria; Pagos y bancos; Clientes y cartera; Reportes y exportaciones; Equipo comercial; e Importaciones y administración. Accesos directos de la pantalla principal: Importar Nubefact, Registrar pago, Conciliación bancaria, Pagos sin confirmar, Efectivo por depositar y Contados pendientes.",
+  "id": "e1"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Cobranza diaria",
+  "text": "Concentración de cartera vencida: qué clientes concentran la deuda vencida, por vendedor, con los reincidentes.\nPagos sin confirmar: pagos registrados con voucher que aún no se confirmaron contra el extracto bancario.\nCobranza del período: cuánto se cobró (total y de lo vencido) por vendedor, en el rango de fechas que se elija.\nFases de cobranza: agenda de gestión por cliente con las 5 fases (0 Preventivo a 4 Bloqueo y Pre legal).\nInfocorp — fase legal: a quién hay que reportar a Equifax y a quién ya se reportó, con su constancia.\nIndicadores de cobranza: los 6 indicadores de Finanzas a una fecha de corte, con su meta y un semáforo (verde cumple, rojo no cumple), exportables a Excel.",
+  "id": "e2"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Infocorp: preaviso y reporte con autorización",
+  "text": "El módulo Infocorp — fase legal tiene tres listas:\n1. Candidatos: clientes desde Pre bloqueo (más de 30 días vencido) que todavía nadie marcó. Muestra fase, vendedor, días, documentos y deuda vencida. Cobranzas puede escribir una observación y pulsar \"Marcar\".\n2. Por reportar: los clientes que Cobranzas marcó, con la deuda y los días al marcar, la fecha, quién marcó y observaciones (por ejemplo: carta preventiva de Equifax enviada, aviso por SMS, no habido).\n3. Ya reportados: cuando Finanzas reporta al cliente a Equifax, tilda \"Ya reportado\" y adjunta la constancia (PDF). Queda la fecha de reporte, quién lo hizo y el enlace a la constancia (Adjuntar / Cambiar).\nRegla de la política: el sistema propone, pero solo la persona autorizada marca y reporta, siempre con autorización de la Gerencia General. Primero va el preaviso (carta preventiva de Equifax) y después el reporte. Todo cliente reportado debe tener su constancia adjunta. Base: POL-IAG-001, arts. 7 y 10; Ley 27489, art. 9 lit. c.",
+  "id": "e3"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Registrar pago y conciliación bancaria",
+  "text": "Registrar pago: registra pagos de facturas o letras adjuntando el voucher del cliente.\nPagos sin confirmar: lista los pagos con voucher pendientes de cruzar con el banco.\nConciliación bancaria: se importa el extracto del banco y se clasifican los movimientos (cobros frente a movimientos internos). Así cada cobro queda validado con el número de operación bancaria.",
+  "id": "e4"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Efectivo por depositar",
+  "text": "Control de los cobros recibidos en efectivo que aún no se han depositado en el banco. El efectivo se deposita semanalmente; el módulo muestra qué está pendiente de depósito para que ningún cobro en efectivo quede sin respaldo bancario.",
+  "id": "e5"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Letras de cambio (canje de facturas por letras)",
+  "text": "Sí, el ERP permite canjear facturas por letras de cambio (menú Pagos y bancos > Letras de Cambio). Pasos:\n1. Buscar la factura a crédito por número de comprobante, RUC o razón social. El sistema muestra la factura seleccionada con su emisión, vencimiento, importe total y saldo pendiente, y las letras ya giradas.\n2. En \"Girar letras\", digitar primero la letra o letras a girar: N° de letra (obligatorio), importe (obligatorio), fecha de giro, fecha de vencimiento (obligatoria) y banco (opcional). Con \"+ Agregar fila\" se giran varias letras a la vez; si corresponde, se indica la retención de IGV de la factura.\n3. Pulsar \"Guardar\". Una vez guardadas, el sistema permite imprimir las letras en PDF, listas para la firma del cliente.\nPara canjear varias facturas en una sola operación, usar \"Girar para varias facturas\". Las letras se gestionan luego cambiando su estado, y el Reporte de letras las muestra filtradas por estado, cliente y vencimiento.",
+  "id": "e6"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Factoring de facturas",
+  "text": "El módulo Factoring permite canjear facturas a factoring, registrar el ingreso al banco y consultar el reporte. Por cada operación se ve el cliente, la fecha, el responsable y cada factura con su monto, vencimiento y estado: \"pagó al factor\" (con fecha) o \"no pagó al factor\". El sistema marca alertas como \"por vencer en N días\" o \"vence hoy\". Acciones disponibles: Editar vencimiento, Pago del cliente al factor y Anular canje. El Reporte de factoring muestra todas las facturas que pasaron por factoring, con su vencimiento, retención y estado.",
+  "id": "e7"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Clientes y estado de cuenta",
+  "text": "Clientes: buscar clientes y asignar o reasignar vendedores manualmente.\nEstado de cuenta: cartera por vendedor, cliente y factura, con antigüedad (aging) de vencimientos.\nEstado de cuenta por cliente: historial completo tipo extracto bancario, cada movimiento con su saldo acumulado.\nSaldos a favor del cliente: notas de crédito y pagos aplicados de más, con el neto contra su deuda.\nContados pendientes: facturas al CONTADO aún no cobradas; se pueden marcar como pendientes para incluirlas en la cartera.",
+  "id": "e8"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Reportes y exportaciones",
+  "text": "Reporte de letras: agenda de todas las letras por estado, cliente y vencimiento.\nReporte de factoring: facturas que pasaron por factoring, con vencimiento, retención y estado.\nSaldo contable por cliente: para Contabilidad, el saldo tal como lo dicen los documentos, con signo y sin reglas de cobranza.\nExport a Nubecont: descarga los ingresos de cobranza en el formato de importación de Nubecont.",
+  "id": "e9"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Equipo comercial",
+  "text": "Links de vendedores: links privados para que cada vendedor vea su cartera pendiente.\nAccesos de vendedores: quién entra a ver su cobranza y quién no, para detectar a quienes no lo usan.\nRanking de WhatsApp: recordatorios de pronto pago y de vencimiento enviados por cada vendedor.",
+  "id": "e10"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Importaciones y administración",
+  "text": "Importar Nubefact: se sube el reporte Excel de Nubefact y se cargan los documentos (facturas validadas por SUNAT).\nImportar Cartera: carga vendedores, zonas y asigna clientes desde el Excel de cartera.",
+  "id": "e11"
+ },
+ {
+  "doc": "Guía funcional del ERP de Cuentas por Cobrar",
+  "code": "MAN-ERP-001 (borrador)",
+  "title": "Indicadores de cobranza (6 indicadores de Finanzas)",
+  "id": "e12",
+  "text": "El módulo calcula 6 indicadores a la fecha de corte elegida, cada uno con su meta y un semáforo (verde cumple, rojo no cumple):\n1. Efectividad de cobranza · meta 85 %.\n2. DSO vs. plazo otorgado (cuánto se exceden los días de cobro frente al plazo de crédito) · meta 0 %.\n3. Morosidad dura (deuda con más de 60 días) · meta máxima 5 %.\n4. Venta a deuda vencida (ventas a clientes que tienen deuda vencida) · meta máxima 5 %.\n5. Cobro de lo vendido (piloto) · meta 85 %.\n6. Registro oportuno (pagos registrados a tiempo) · meta 95 %.\nSe exportan a Excel. Son los indicadores de gestión de Finanzas; los indicadores de cumplimiento de la política de IA están en POL-IAG-001, Parte I."
+ }
+]

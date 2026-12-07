@@ -1,0 +1,21 @@
+PORTAL DE MANUALES DE GOBIERNO DE IA - LOGISALUD
+Cómo publicarlo en una cuenta gratuita de Vercel (plan Hobby)
+
+1. Entra a vercel.com con tu cuenta gratuita.
+2. Pulsa Add New > Project y elige la opción para subir una carpeta
+   (o instala Vercel CLI y ejecuta "vercel" dentro de esta carpeta).
+3. Sube la carpeta logisalud-manuales completa. No requiere configuración:
+   Framework Preset = Other, sin comando de build.
+4. Pulsa Deploy. En un minuto tendrás una dirección del tipo
+   logisalud-manuales.vercel.app para compartir con el profesor.
+
+Asistente con IA (opcional)
+- Sin hacer nada más, el portal funciona en modo búsqueda: responde con
+  las secciones del manual más relacionadas con la pregunta.
+- Para activar las respuestas redactadas por IA, en Vercel ve a
+  Settings > Environment Variables y crea ANTHROPIC_API_KEY con una clave
+  de console.anthropic.com. Luego pulsa Redeploy. El costo de uso es bajo.
+
+Confidencialidad
+- El portal solo contiene políticas, manuales y procedimientos. No incluye
+  datos de clientes. La página pide a los buscadores no indexarla.
