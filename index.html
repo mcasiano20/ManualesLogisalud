@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gobierno de IA · Logisalud</title>
+<title>Manuales Logisalud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ button,input,textarea{font:inherit}
 </style>
 <header class="top band"><div class="wrap">
   <img src="logo.png" alt="Logisalud" width="118" height="84">
-  <div><h1>Gobierno de IA y datos</h1><p>Guía del ERP, política, manual de funciones y procedimientos de LOGISSA S.A.C., con un asistente que responde citando el documento.</p></div>
+  <a href="#/" class="home-link" style="color:inherit;text-decoration:none"><h1>Manuales Logisalud</h1><p>Manuales, políticas y procedimientos de LOGISSA S.A.C. por área, con un asistente que responde citando el documento.</p></a>
   <span class="tag">Versión 1.0 · propuesta</span>
 </div></header>
 
@@ -61,10 +61,42 @@ form.ask button{background:var(--green);color:#0E2A1A;border:0;border-radius:14p
 form.ask button:disabled{opacity:.5}
 .note{font-size:13px;color:var(--soft);margin-top:8px}
 </style>
+
+<style>
+.crumbs{background:var(--bg);padding-top:16px;padding-bottom:0}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft)}
+.crumbs li+li::before{content:"›";margin-right:8px}
+.crumbs a{color:var(--deep);font-weight:600;text-decoration:none}
+.view[hidden]{display:none!important}
+.hero h2{font-size:clamp(26px,3.2vw,38px)}
+.hero p{color:var(--soft);margin:8px 0 0;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:24px}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);border-top:6px solid var(--green);min-height:170px;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(18,52,59,.12)}
+.tile.teal{border-top-color:var(--teal)}
+.tile.off{border-top-color:var(--line);color:var(--soft);cursor:default}
+.tile.off:hover{transform:none;box-shadow:none}
+.tile .ic{font-size:30px}
+.tile h3{font-size:20px}
+.tile p{margin:0;font-size:14.5px;color:var(--soft)}
+.tile .st{margin-top:auto;align-self:flex-start;font:600 12.5px Inter;border-radius:999px;padding:4px 10px;background:var(--gfill);color:var(--deep)}
+.tile.off .st{background:var(--line);color:var(--soft)}
+</style>
+<nav class="crumbs band" aria-label="Ruta"><div class="wrap"><ol id="crumbs"></ol></div></nav>
+<section class="band view" id="v-home"><div class="wrap hero">
+  <h2>¿Qué área necesitas consultar?</h2>
+  <p>Elige un área para ver sus sistemas, manuales y procedimientos. Las áreas marcadas como En construcción se irán incorporando.</p>
+  <div class="grid" id="g-home"></div>
+</div></section>
+<section class="band view" id="v-area" hidden><div class="wrap hero">
+  <h2 id="a-title"></h2><p id="a-sub"></p>
+  <div class="grid" id="g-area"></div>
+</div></section>
+<div class="view" id="v-consulta" hidden>
 <main class="band"><div class="wrap main">
 <section class="panel chat" aria-label="Asistente">
-  <h2>Pregúntale al manual</h2>
-  <p class="sub">Responde solo con la guía del ERP, la política, el manual de funciones y el procedimiento de cobranza. Cada respuesta indica de qué documento sale.</p>
+  <h2 id="c-title">Pregúntale al manual</h2>
+  <p class="sub" id="c-sub"></p>
   <div class="sugg" id="sugg"></div>
   <div class="log" id="log" aria-live="polite"></div>
   <form class="ask" id="ask">
@@ -112,13 +144,42 @@ footer{color:var(--soft);font-size:13px;text-align:center}
   <div class="body" id="rbody"></div>
   <button class="copy" id="copy" type="button" hidden>Copiar texto</button>
 </div></section>
+</div>
 <footer class="band">LOGISSA S.A.C. · Logisalud · Propuesta académica del Grupo 3 (UNMSM). No constituye asesoría legal.</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-let C=[],hist=[],busy=false,sample=null;
-const SUG=['¿Puedo hacer canje de letras?','¿Cómo registro un pago?','¿En qué fase está un cliente con 45 días?','¿Quién autoriza el reporte a Infocorp?','¿Puedo pegar la lista de clientes en ChatGPT?','¿Qué funciones tiene TI?'];
+let ALL=[],C=[],hist=[],busy=false,sample=null,SUG=[];
+
+const AREAS=[
+ {id:'finanzas',ic:'💰',t:'Finanzas',d:'Módulo de Cobranzas disponible. Módulo de Cuentas por Pagar en construcción.',on:true},
+ {id:'ia',ic:'🤖',t:'Gobierno de IA y datos',d:'Política de uso de IA generativa y manual de funciones.',on:true,teal:true},
+ {id:'legal',ic:'⚖️',t:'Legal y cumplimiento',d:'Contratos, protección de datos personales y centrales de riesgo.'},
+ {id:'comercial',ic:'🤝',t:'Comercial',d:'Ventas, vendedores, pedidos y atención a clientes.'},
+ {id:'logistica',ic:'🚚',t:'Logística y almacén',d:'Recepción, almacenamiento y distribución.'},
+ {id:'calidad',ic:'🧪',t:'Calidad y DIGEMID',d:'Buenas prácticas de almacenamiento y distribución.'},
+ {id:'rrhh',ic:'👥',t:'Recursos humanos',d:'Ingreso, capacitación y reglamento interno.'}];
+const SUBS={finanzas:[
+ {id:'cobranzas',ic:'📊',t:'Módulo de Cobranzas',d:'ERP de cuentas por cobrar: fases de cobranza, pagos y bancos, letras, factoring, Infocorp, estados de cuenta e indicadores.',on:true},
+ {id:'pagar',ic:'💳',t:'Módulo de Cuentas por Pagar',d:'Pagos a proveedores, programación y control de obligaciones.'}]};
+const SCOPES={
+ 'ia':{codes:['POL-IAG','MOF-IAG'],title:'Gobierno de IA y datos',sub:'Responde con la política de uso de IA generativa y el manual de funciones. Cada respuesta indica de qué documento sale.',crumb:[['Gobierno de IA y datos']],
+  sug:['¿Puedo pegar la lista de clientes en ChatGPT?','¿Qué herramientas de IA están permitidas?','¿Qué funciones tiene TI?','¿Qué hago ante un incidente de datos?','¿Quién aprueba un cambio en el ERP?'],
+  ph:'Ej.: ¿Puedo pegar la lista de clientes en ChatGPT?',hi:'Hola. Soy el asistente de Gobierno de IA. Pregúntame qué se puede hacer con la IA, qué datos no se pegan o quién aprueba qué.'}};
+SCOPES['finanzas/cobranzas']={codes:['MAN-ERP','PRO-COB'],title:'Módulo de Cobranzas',sub:'Responde con la guía del ERP de cuentas por cobrar y el procedimiento de cobranza. Cada respuesta indica de qué documento sale.',crumb:[['Finanzas','#/finanzas'],['Módulo de Cobranzas']],
+ sug:['¿Puedo hacer canje de letras?','¿Cómo registro un pago?','¿En qué fase está un cliente con 45 días?','¿Quién autoriza el reporte a Infocorp?','¿Cómo funciona el factoring?','¿Qué mide la efectividad de cobranza?'],
+ ph:'Ej.: ¿Cómo giro letras para varias facturas?',hi:'Hola. Soy el asistente del Módulo de Cobranzas. Pregúntame cómo registrar un pago, girar letras, usar factoring, leer las fases, reportar a Infocorp o interpretar los indicadores.'};
+function tile(a,href){const t=el(a.on?'a':'div','tile'+(a.teal?' teal':'')+(a.on?'':' off'));if(a.on)t.href=href;t.append(el('span','ic',a.ic),el('h3',null,a.t),el('p',null,a.d),el('span','st',a.on?'Disponible':'En construcción'));return t}
+function crumbs(list){const o=$('crumbs');o.textContent='';const all=[['Inicio','#/'],...list];all.forEach(([t,h],i)=>{const li=el('li');if(h&&i<all.length-1){const a=el('a',null,t);a.href=h;li.append(a)}else li.append(el('span',null,t));o.append(li)})}
+function show(v){for(const x of['v-home','v-area','v-consulta'])$(x).hidden=x!==v;window.scrollTo(0,0)}
+let cur='';
+function route(){
+ const h=location.hash.replace(/^#\/?/,'');
+ if(SCOPES[h]){const sc=SCOPES[h];crumbs(sc.crumb);show('v-consulta');if(cur!==h){cur=h;C=sc.ids?sc.ids.map(i=>ALL.find(x=>x.id===i)).filter(Boolean):ALL.filter(x=>sc.codes.some(c=>x.code.startsWith(c)));hist=[];$('c-title').textContent='Pregúntale al manual · '+sc.title;$('c-sub').textContent=sc.sub;$('q').placeholder=sc.ph;$('log').textContent='';$('sugg').textContent='';for(const s of sc.sug){const b=el('button',null,s);b.type='button';b.onclick=()=>ask(s);$('sugg').append(b)}$('find').value='';renderDocs('');$('rbody').textContent='';$('rtitle').textContent='Elige una sección de la biblioteca';$('copy').hidden=true;if(ALL.length)bubble('bot',sc.hi)}return}
+ if(SUBS[h]){const a=AREAS.find(x=>x.id===h);crumbs([[a.t]]);$('a-title').textContent=a.t;$('a-sub').textContent='Sistemas del área. Entra al módulo para consultar.';const g=$('g-area');g.textContent='';for(const s of SUBS[h])g.append(tile(s,'#/'+h+'/'+s.id));show('v-area');cur='';return}
+ crumbs([]);show('v-home');cur=''}
+
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function renderDocs(q){
   const box=$('docs');box.textContent='';
@@ -165,7 +226,7 @@ function local(q){
   const m=bubble('bot',sc.length?'Estas secciones hablan de tu pregunta. Ábrelas para leer el texto completo:':'No encontré esa consulta en los documentos. Prueba con otras palabras o consulta a la Gerencia General.');
   sources(m,sc.map(x=>x[0].id))
 }
-const SYS=`Eres el asistente del Portal de Gobierno de IA de LOGISSA S.A.C. (marca Logisalud), distribuidora farmacéutica peruana.
+const SYS=`Eres el asistente del portal de manuales de LOGISSA S.A.C. (marca Logisalud), distribuidora farmacéutica peruana.
 Responde SOLO con la información de los DOCUMENTOS de abajo: la política (POL-IAG-001), el manual de funciones (MOF-IAG-001), el procedimiento de cobranza (PRO-COB-001) y la guía funcional del ERP (MAN-ERP-001). Si preguntan qué hace el ERP o cómo hacer algo en él, usa la guía funcional y nombra el módulo. Si la respuesta no está en ellos, dilo y sugiere consultar a la Gerencia General. No inventes artículos, plazos ni normas.
 Escribe en español, claro y breve (máximo 6 líneas o una lista corta), para colaboradores no abogados. Cita el código del documento y el artículo o sección (por ejemplo: POL-IAG-001, art. 7).
 No das asesoría legal. Si te piden pegar o procesar datos reales de clientes, recuerda que está prohibido en IA públicas.
@@ -189,11 +250,11 @@ async function ask(q){
   }
   busy=false;$('send').disabled=false;$('log').scrollTop=$('log').scrollHeight
 }
-for(const s of SUG){const b=el('button',null,s);b.type='button';b.onclick=()=>ask(s);$('sugg').append(b)}
 $('ask').addEventListener('submit',e=>{e.preventDefault();ask($('q').value)});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('q').value)}});
 $('find').addEventListener('input',e=>renderDocs(e.target.value));
-fetch('corpus.json').then(r=>r.json()).then(d=>{C=d;renderDocs('');bubble('bot','Hola. Soy el asistente del manual de gobierno de IA de Logisalud. Pregúntame cómo usar el ERP (letras, factoring, pagos, conciliación, reportes), qué se puede hacer con la IA o quién aprueba qué.')}).catch(()=>{$('docs').textContent='No se pudieron cargar los documentos.'});
+for(const a of AREAS)$('g-home').append(tile(a,a.id==='ia'?'#/ia':'#/'+a.id));window.addEventListener('hashchange',route);
+fetch('corpus.json').then(r=>r.json()).then(d=>{ALL=d;cur='';route()}).catch(()=>{$('docs').textContent='No se pudieron cargar los documentos.'});
 const hook=(n=0)=>{if(window.claude?.use)window.claude.use('sample').then(s=>{sample=s;if(!s)$('mode').textContent='Modo búsqueda: el asistente con IA no está disponible en esta vista; se muestran las secciones más relacionadas.'});else if(n<20)setTimeout(()=>hook(n+1),250);else apiHook()};hook();
 function apiHook(){fetch('/api/chat').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){sample=async(msgs,o)=>{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs})});if(!r.ok){const e=new Error('api');if(r.status===429)e.code='rate_limited';throw e}const d=await r.json();o&&o.onText&&o.onText({text:d.text});return d}}else $('mode').textContent='Modo búsqueda: se muestran las secciones más relacionadas del manual.'}).catch(()=>{$('mode').textContent='Modo búsqueda: se muestran las secciones más relacionadas del manual.'})}
 }
